@@ -577,7 +577,7 @@ input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-rad
     <div class="step"><h3><span>3</span>Restart Resolve</h3><p>Reopen DaVinci Resolve, go to the Color page and choose <b>Workspace › Scripts › Film Stock Lab</b>.</p></div>
   </div>
   <div class="steps" id="stepsWin" hidden>
-    <div class="step"><h3><span>1</span>Download</h3><p>Get the zip, right-click it and choose <b>Extract All</b>.</p><button class="dl" data-url="/_blob/20acc25505f622d316283befbb508a2c" data-file="FilmStockLab-Windows.zip" data-local="downloads/FilmStockLab-Windows.zip">Windows installer · 28 MB</button> <button class="dl" data-url="/_blob/64b2338220f4a7549b336b4be52f21f1" data-file="Film Stock Lab Install Manual.pdf" data-local="downloads/Film Stock Lab Install Manual.pdf">Install manual (PDF) · 3.9 MB</button></div>
+    <div class="step"><h3><span>1</span>Download</h3><p>Get the zip, right-click it and choose <b>Extract All</b>.</p><button class="dl" data-url="/_blob/20acc25505f622d316283befbb508a2c" data-file="FilmStockLab-Windows.zip" data-local="downloads/FilmStockLab-Windows.zip" data-href="https://github.com/sebastiendive728-droid/film-stock/releases/latest/download/FilmStockLab-Windows.zip">Windows installer · 28 MB</button> <button class="dl" data-url="/_blob/64b2338220f4a7549b336b4be52f21f1" data-file="Film Stock Lab Install Manual.pdf" data-local="downloads/Film Stock Lab Install Manual.pdf">Install manual (PDF) · 3.9 MB</button></div>
     <div class="step"><h3><span>2</span>Run one thing</h3><p>Double-click <b>Install-Windows.bat</b>, or paste this into PowerShell. Click Yes if Windows asks for admin rights.</p><div class="cmd"><code id="cmdWin">powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\FilmStockLab-Windows\FilmStockLab-Windows\install.ps1"</code><button data-copy="cmdWin">Copy</button></div></div>
     <div class="step"><h3><span>3</span>Restart Resolve</h3><p>Reopen DaVinci Resolve and choose <b>Workspace › Scripts › Film Stock Lab</b>.</p></div>
   </div>
@@ -827,6 +827,7 @@ document.querySelectorAll(".dl").forEach(b => b.onclick = async () => {
   for (const u of [b.dataset.url, b.dataset.local].filter(Boolean)) {
     try { const r = await fetch(u); if (!r.ok || /text\/html/.test(r.headers.get("content-type") || "")) continue; await save(f, await r.blob(), $("plugMsg")); return; } catch {}
   }
+  if (b.dataset.href) { location.href = b.dataset.href; $("plugMsg").textContent = "Downloading " + f + "…"; return; }
   $("plugMsg").textContent = "Couldn't fetch " + f + " here. Put it in a downloads folder next to this page, or get it from the Film Stock Lab page on claude.ai.";
 });
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); } catch { b.textContent = "Select it"; } });
