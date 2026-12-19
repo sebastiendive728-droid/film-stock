@@ -1,0 +1,16 @@
+FILM STOCK LAB - the whole website, ready to host anywhere
+
+Everything runs in the visitor's browser. Downloads (LUTs, PowerGrades, basket zips, sounds,
+graded videos, installers and the manual) save straight to their computer.
+
+Easiest way to get a public link (free, about a minute):
+1. Go to https://app.netlify.com/drop in Chrome.
+2. Drag this whole "Film Stock Lab website" folder onto the page.
+3. Netlify gives you a link like https://something.netlify.app - share it.
+   (Make a free account to keep the site and pick a nicer name.)
+
+Other options: GitHub Pages, Cloudflare Pages, Vercel, or any web host - upload the folder as it is.
+
+Note: double-clicking index.html on your own computer won't fully work, because browsers block
+pages opened from a file from loading their data. It needs to be on a web host (or a local server).
+Keep the "downloads" folder next to index.html so the installer buttons work.
